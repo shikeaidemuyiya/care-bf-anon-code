@@ -1,0 +1,182 @@
+{
+  "T1_p2_hand_example": {
+    "pass": true,
+    "starts": [
+      0.0,
+      10.0,
+      1.0
+    ],
+    "is_bf": [
+      false,
+      false,
+      true
+    ],
+    "shadow_overrun_rate": 0.0
+  },
+  "T2_s6_hand_example": {
+    "pass": true,
+    "certified_starts": [
+      0.0,
+      10.0,
+      1.0
+    ],
+    "certified_is_bf": [
+      false,
+      false,
+      true
+    ],
+    "rejected_starts": [
+      0.0,
+      10.0,
+      10.0
+    ],
+    "rejected_is_bf": [
+      false,
+      false,
+      false
+    ]
+  },
+  "T3_synthetic_invariants": {
+    "pass": true,
+    "details": {
+      "p2_user": {
+        "start_ge_submit": true,
+        "finish_eq_start_plus_run": true,
+        "max_concurrent_procs": 8,
+        "capacity_ok": true,
+        "backfill_overtakes_earlier_job": true
+      },
+      "p2_oracle": {
+        "start_ge_submit": true,
+        "finish_eq_start_plus_run": true,
+        "max_concurrent_procs": 8,
+        "capacity_ok": true,
+        "backfill_overtakes_earlier_job": true
+      },
+      "s6_aci": {
+        "start_ge_submit": true,
+        "finish_eq_start_plus_run": true,
+        "max_concurrent_procs": 8,
+        "capacity_ok": true,
+        "backfill_overtakes_earlier_job": true
+      }
+    }
+  },
+  "T4_real_trace_invariants": {
+    "pass": true,
+    "invariants": {
+      "start_ge_submit": true,
+      "finish_eq_start_plus_run": true,
+      "max_concurrent_procs": 128,
+      "capacity_ok": true,
+      "backfill_overtakes_earlier_job": true
+    },
+    "oracle_shadow_overrun": 0.0
+  },
+  "T5_exact_bound_zero_overrun": {
+    "pass": true,
+    "shadow_overrun_rate": 0.0,
+    "job_overrun_rate": 0.0,
+    "backfill_rate": 0.6853333333333333
+  },
+  "T6_delta_monotonicity": {
+    "pass": true,
+    "details": {
+      "LANL-CM5-1994-4.1-cln": {
+        "delta": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2
+        ],
+        "overrun": [
+          0.006122448979591836,
+          0.01918381583536798,
+          0.04649232046492321,
+          0.09342723004694836,
+          0.1513094083414161
+        ],
+        "nondecreasing": true
+      },
+      "SDSC-BLUE-2000-4.2-cln": {
+        "delta": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2
+        ],
+        "overrun": [
+          0.007496614432191914,
+          0.01236931232513621,
+          0.0218041060316527,
+          0.02902110169916295,
+          0.03394811511957844
+        ],
+        "nondecreasing": true
+      },
+      "SDSC-SP2-1998-4.2-cln": {
+        "delta": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2
+        ],
+        "overrun": [
+          0.009679466835925103,
+          0.019604529322291703,
+          0.04464882943143813,
+          0.07053941908713693,
+          0.07465912869970069
+        ],
+        "nondecreasing": true
+      }
+    }
+  },
+  "T7_easy_qualitative_curves": {
+    "pass": true,
+    "curve": [
+      {
+        "rho": 0.7,
+        "shadow_overrun_rate": 0.0,
+        "backfill_rate": 0.23236167842554772,
+        "wait_mean": 4124.723210970186,
+        "utilization": 0.49970124505132585,
+        "bsld": 18.39825673638237
+      },
+      {
+        "rho": 1.0,
+        "shadow_overrun_rate": 0.0,
+        "backfill_rate": 0.5254363163757891,
+        "wait_mean": 12868.785090976606,
+        "utilization": 0.7137955350077031,
+        "bsld": 51.17865650854427
+      },
+      {
+        "rho": 1.3,
+        "shadow_overrun_rate": 0.0,
+        "backfill_rate": 0.7949313033791311,
+        "wait_mean": 87877.85967179683,
+        "utilization": 0.9120718931298829,
+        "bsld": 171.78488474433408
+      },
+      {
+        "rho": 1.6,
+        "shadow_overrun_rate": 0.0,
+        "backfill_rate": 0.8480319346453769,
+        "wait_mean": 358322.54567396955,
+        "utilization": 0.9565775038875292,
+        "bsld": 359.40583577182446
+      }
+    ]
+  },
+  "T8_filter_rules": {
+    "pass": true,
+    "n": 43087,
+    "max_procs": 128,
+    "cap": 128
+  },
+  "overall_pass": true
+}

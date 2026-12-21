@@ -1,0 +1,12 @@
+{
+  "SDSC-SP2-1998-4.2-cln": {
+    "oracle_shadow_overrun": 0.0,
+    "oracle_backfill_rate": 0.5254363163757891,
+    "max_procs_le_cap": true
+  },
+  "LANL-CM5-1994-4.1-cln": {
+    "oracle_shadow_overrun": 0.0,
+    "oracle_backfill_rate": 0.08190795274202081,
+    "max_procs_le_cap": true
+  }
+}

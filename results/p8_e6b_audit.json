@@ -1,0 +1,55 @@
+{
+  "A_splits_and_capacity": {
+    "SDSC-SP2-1998-4.2-cln.swf.gz": {
+      "n": 43087,
+      "folds": 5,
+      "train_lt_cal_lt_test": true,
+      "max_procs_le_cap": true
+    },
+    "HPC2N-2002-2.2-cln.swf.gz": {
+      "n": 201993,
+      "folds": 5,
+      "train_lt_cal_lt_test": true,
+      "max_procs_le_cap": true
+    },
+    "LANL-CM5-1994-4.1-cln.swf.gz": {
+      "n": 90736,
+      "folds": 5,
+      "train_lt_cal_lt_test": true,
+      "max_procs_le_cap": true
+    },
+    "SDSC-BLUE-2000-4.2-cln.swf.gz": {
+      "n": 195582,
+      "folds": 5,
+      "train_lt_cal_lt_test": true,
+      "max_procs_le_cap": true
+    },
+    "DAS2-fs4-2003-1.1-cln.swf.gz": {
+      "n": 25143,
+      "folds": 5,
+      "train_lt_cal_lt_test": true,
+      "max_procs_le_cap": true
+    }
+  },
+  "B_C_feature_causality": {
+    "perturb_future_max_abs_diff": 0.0,
+    "B_pass": true,
+    "X_has_no_run_col": true,
+    "self_run_perturb_max_abs_diff": 0.0,
+    "C_pass": true
+  },
+  "D_conformal_uses_train_cal_only": {
+    "rcal_unchanged": true,
+    "U_unchanged": true,
+    "D_pass": true
+  },
+  "E_filter": {
+    "rule": "status==1 & run>0 & reqt>0 & procs>0",
+    "code": "p1_predict_calibrate.load_swf"
+  },
+  "F_drift": {
+    "rule": "p6 仅通过 run_override 修改仿真真实时长；q95/rcal 来自 p1/p3 固定输出，不重训",
+    "code": "p6_e5_drift.py"
+  },
+  "overall_pass": true
+}
