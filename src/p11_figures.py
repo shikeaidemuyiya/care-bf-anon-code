@@ -251,5 +251,64 @@ def fig5():
     save(fig, "fig5_ablation")
 
 
+# ---------------- Fig 6: per-unit distributions (main traces) ----------------
+def fig6():
+    d = pd.read_csv(RES / "p5_e3_units.csv")
+    main = ["SDSC-SP2-1998-4.2-cln.swf.gz", "SDSC-BLUE-2000-4.2-cln.swf.gz", "LANL-CM5-1994-4.1-cln.swf.gz"]
+    d = d[d["trace"].isin(main)]
+    methods = [("user", "user"), ("oracle", "oracle"), ("s6_static", "s6 static"),
+               ("s6_aci", "CARE-BF"), ("s6_value_aci", "value ACI"),
+               ("s6_user_aci", "user-res ACI"), ("hybrid_fcfs", "hybrid FCFS")]
+    labels = [m[1] for m in methods]
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.0))
+    for ax, col, title, ylab, logy in [
+            (axes[0], "bsld", "(a) Per-unit bounded slowdown", "BSLD (log scale)", True),
+            (axes[1], "shadow_utilization", "(b) Per-unit shadow utilization", "Shadow utilization", False)]:
+        data = [d[d["method"] == m[0]][col].values for m in methods]
+        bp = ax.boxplot(data, positions=np.arange(len(data)), widths=0.55, patch_artist=True,
+                        showfliers=False, medianprops=dict(color="black", linewidth=1.2))
+        for patch in bp["boxes"]:
+            patch.set_facecolor("0.92"); patch.set_edgecolor("black"); patch.set_linewidth(0.8)
+        rng = np.random.default_rng(0)
+        for i, vals in enumerate(data):
+            ax.scatter(i + rng.uniform(-0.14, 0.14, len(vals)), vals, s=10, color="black",
+                       alpha=0.75, linewidths=0)
+        ax.set_xticks(np.arange(len(labels)))
+        ax.set_xticklabels(labels, rotation=20, ha="right", fontsize=7.2)
+        ax.set_title(title)
+        ax.set_ylabel(ylab)
+        if logy:
+            ax.set_yscale("log")
+    fig.tight_layout()
+    save(fig, "fig6_units")
+
+
+# ---------------- Fig 7: load sensitivity ----------------
+def fig7():
+    d = pd.read_csv(RES / "p7_e6_load.csv")
+    traces = ["SDSC-SP2-1998-4.2-cln", "LANL-CM5-1994-4.1-cln", "SDSC-BLUE-2000-4.2-cln"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9))
+    for i, t in enumerate(traces):
+        for m, ls, mk, fc in [("user", "--", "o", "white"), ("s6_aci", "-", "s", GRAY[i])]:
+            sub = d[(d["trace"] == t) & (d["method"] == m)].sort_values("load_factor")
+            lab = f"{SHORT[t]} " + ("user" if m == "user" else "CARE-BF")
+            axes[0].plot(sub["load_factor"], sub["bsld"], linestyle=ls, marker=mk, color=GRAY[i],
+                         markerfacecolor=fc if m == "user" else GRAY[i], label=lab)
+            axes[1].plot(sub["load_factor"], sub["shadow_overrun_rate"], linestyle=ls, marker=mk,
+                         color=GRAY[i], markerfacecolor=fc if m == "user" else GRAY[i], label=lab)
+    axes[0].set_yscale("log")
+    axes[0].set_xlabel("Load scaling factor $\\rho$")
+    axes[0].set_ylabel("BSLD (log scale)")
+    axes[0].set_title("(a) Bounded slowdown vs load")
+    axes[0].legend(frameon=False, fontsize=6.3, loc="upper left", ncol=1)
+    axes[1].axhline(0.05, color="black", linestyle=":", linewidth=0.9)
+    axes[1].set_xlabel("Load scaling factor $\\rho$")
+    axes[1].set_ylabel("Shadow overrun rate")
+    axes[1].set_title("(b) Shadow overrun vs load")
+    axes[1].text(0.72, 0.053, "$\\delta=5\\%$", fontsize=7.5)
+    fig.tight_layout()
+    save(fig, "fig7_load")
+
+
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4(); fig5()
+    fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7()
